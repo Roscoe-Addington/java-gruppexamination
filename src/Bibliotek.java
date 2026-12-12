@@ -7,11 +7,11 @@ public class Bibliotek {
 
     // Konstruktor som lägger in fyra startobjekt av två sorter (Krav 4)
     public Bibliotek() {
-        // Lägger till två böcker (parametrarna justeras när Bok är klar)
-        lista.add(new Bok("Sagan om ringen", 3));
-        lista.add(new Bok("House of Leaves", 2));
+        // Lägger till två böcker med titel, antal exemplar och antal sidor
+        lista.add(new Bok("Sagan om ringen", 3, 423));
+        lista.add(new Bok("House of Leaves", 2, 709));
 
-        // Lägger till två tidskrifter (justeras när Tidskrift är klar)
+        // Lägger till två tidskrifter (parametrar justeras när Tidskrift är klar)
         lista.add(new Tidskrift("Ny Teknik", 5));
         lista.add(new Tidskrift("Bilsport", 1));
     }
