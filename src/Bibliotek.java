@@ -1,9 +1,10 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Bibliotek {
 
     // Lista som lagrar alla låneobjekt (Krav 4)
-    private ArrayList<Laneobjekt> lista = new ArrayList<>();
+    private List<Laneobjekt> lista = new ArrayList<>();
 
     // Konstruktor som lägger in fyra startobjekt av två sorter (Krav 4)
     public Bibliotek() {
@@ -11,7 +12,7 @@ public class Bibliotek {
         lista.add(new Bok("Sagan om ringen", 3, 423));
         lista.add(new Bok("House of Leaves", 2, 709));
 
-        // Lägger till två tidskrifter (parametrar justeras när Tidskrift är klar)
+        // Lägger till två tidskrifter med titel, antal exemplar och nummer
         lista.add(new Tidskrift("Ny Teknik", 5, 12));
         lista.add(new Tidskrift("Bilsport", 1, 4));
     }
@@ -50,19 +51,24 @@ public class Bibliotek {
         }
     }
 
-    // Söker fritt på delar av ord i två fält (Krav 6)
+    // Söker fritt på delar av ord i två fält: titel och objekttyp (Krav 6)
     public void sokFritt(String sokord) {
         // Håller koll på om vi hittar någon träff
         boolean hittad = false;
         // Gör om sökordet till små bokstäver
         String sok = sokord.toLowerCase();
 
-        // Loopar igenom och söker i både titel och antal exemplar
+        // Loopar igenom och söker i både titel och typ av objekt
         for (Laneobjekt objekt : lista) {
+            // Hämtar titeln i små bokstäver
             String titel = objekt.getTitel().toLowerCase();
-            String antal = "" + objekt.getAntalExemplar();
+            // Kollar om objektet är en bok eller tidskrift
+            String typ = "tidskrift";
+            if (objekt instanceof Bok) {
+                typ = "bok";
+            }
 
-            if (titel.contains(sok) || antal.contains(sok)) {
+            if (titel.contains(sok) || typ.contains(sok)) {
                 objekt.visaInfo();
                 hittad = true;
             }
