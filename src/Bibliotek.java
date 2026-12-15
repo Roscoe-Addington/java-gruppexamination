@@ -12,8 +12,8 @@ public class Bibliotek {
         lista.add(new Bok("House of Leaves", 2, 709));
 
         // Lägger till två tidskrifter (parametrar justeras när Tidskrift är klar)
-        lista.add(new Tidskrift("Ny Teknik", 5));
-        lista.add(new Tidskrift("Bilsport", 1));
+        lista.add(new Tidskrift("Ny Teknik", 5, 12));
+        lista.add(new Tidskrift("Bilsport", 1, 4));
     }
 
     // Visar alla objekt genom att anropa den abstrakta metoden (Krav 5)
