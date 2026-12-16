@@ -81,10 +81,20 @@ public class Bibliotek {
     }
     // Visar listan med nummer så att personalen kan välja ett objekt (index-loop, Teori 2)
     public void visaMedNummer() {
-        for (int i = 0; i <lista.size() ; i++) {
+        for (int i = 0; i < lista.size(); i++) {
             System.out.print((i + 1) + ". ");
             lista.get(i).visaInfo();
         }
-
     }
+        //Kontrollerar att numret finns (krav 9)
+        private boolean giltigtNummer(int nummer) {
+            return nummer >= 1 && nummer <=lista.size();
+        }
+        // Lägga till
+        public void laggTill(Laneobjekt objekt) {
+            lista.add(objekt);
+            System.out.println("Tillagd: " + objekt.getTitel());
+        }
+
+
 }
