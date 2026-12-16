@@ -79,4 +79,12 @@ public class Bibliotek {
             System.out.println("Inga träffar hittades.");
         }
     }
+    // Visar listan med nummer så att personalen kan välja ett objekt (index-loop, Teori 2)
+    public void visaMedNummer() {
+        for (int i = 0; i <lista.size() ; i++) {
+            System.out.print((i + 1) + ". ");
+            lista.get(i).visaInfo();
+        }
+
+    }
 }
