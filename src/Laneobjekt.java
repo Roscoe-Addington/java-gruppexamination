@@ -7,12 +7,15 @@ public abstract class Laneobjekt {
         this.titel = titel;
         setAntalExemplar(antalExemplar);
     }
+
     public String getTitel() {
         return titel;
     }
+
     public int getAntalExemplar() {
         return antalExemplar;
     }
+
     public boolean setTitel(String titel) {
         if (titel.isBlank()) {
             System.out.println("Titeln får inte vara tom");
@@ -21,15 +24,17 @@ public abstract class Laneobjekt {
         this.titel = titel;
         return true;
     }
-    public void setAntalExemplar(int antalExemplar) {
+    public boolean setAntalExemplar(int antalExemplar) {
         if (antalExemplar < 0) {
             System.out.println("Antalet kan inte vara mindre än 0");
-            return;
+            return false;
         }
         this.antalExemplar = antalExemplar;
+        return true;
     }
 
-    // Abstrakt metod som subklasserna (t.ex. Bok och Tidskrift) måste skriva själva
+
     public abstract void visaInfo();
 }
+
 

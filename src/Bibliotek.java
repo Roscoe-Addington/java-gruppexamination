@@ -79,4 +79,55 @@ public class Bibliotek {
             System.out.println("Inga träffar hittades.");
         }
     }
+
+    // Visar listan med nummer så att personalen kan välja ett objekt (index-loop, Teori 2)
+    public void visaMedNummer() {
+        for (int i = 0; i < lista.size(); i++) {
+            System.out.print((i + 1) + ". ");
+            lista.get(i).visaInfo();
+        }
+    }
+
+    //Kontrollerar att numret finns (krav 9)
+    public boolean giltigtNummer(int nummer) {
+        return nummer >= 1 && nummer <= lista.size();
+    }
+
+    // Lägga till
+    public void laggTill(Laneobjekt objekt) {
+        lista.add(objekt);
+        System.out.println("Tillagd: " + objekt.getTitel());
+    }
+
+    // Ta bort
+    public boolean taBort(int nummer) {
+        if (!giltigtNummer(nummer)) {
+            System.out.println("Det finns inget objekt med nummer " + nummer + ".");
+            return false;
+        }
+        Laneobjekt borttagen = lista.remove(nummer - 1);
+        System.out.println("Borttagen: " + borttagen.getTitel());
+        return true;
+    }
+
+    // Ändra antal exemplar - går via settern så att krav 3 gäller (krav 7)
+    public boolean andraAntalExemplar(int nummer, int nyttAntal) {
+        if (!giltigtNummer(nummer)) {
+            System.out.println("Det finns inget objekt med nummer " + nummer + ".");
+            return false;
+        }
+        Laneobjekt objekt = lista.get(nummer - 1);
+        return objekt.setAntalExemplar(nyttAntal);
+    }
+
+    // Ändra titel - går via settern så att tom titel stoppas (krav 3 och 7)
+    public boolean andraTitel(int nummer, String nyTitel) {
+        if (!giltigtNummer(nummer)) {
+            System.out.println("Det finns inget objekt med nummer " + nummer + ".");
+            return false;
+
+        }
+        Laneobjekt objekt = lista.get(nummer - 1);
+        return objekt.setTitel(nyTitel);
+    }
 }
