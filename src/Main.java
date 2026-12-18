@@ -6,6 +6,8 @@ public class Main {
     private static final String PERSONAL_LOSENORD = "bibliotek123";
 
     public static void main(String[] args) {
+        // Meny använder funktionerna nedan utan att känna till klassen Bibliotek.
+        // Den anonyma klassen kopplar menyvalen till bibliotekets metoder.
         Meny.Biblioteksfunktioner funktioner =
                 new Meny.Biblioteksfunktioner() {
                     @Override
@@ -39,8 +41,17 @@ public class Main {
 
                     @Override
                     public void andra() {
+                        if (!bibliotek.giltigtNummer(1)) {
+                            System.out.println("Biblioteket är tomt.");
+                            return;
+                        }
+
                         bibliotek.visaMedNummer();
                         int nummer = lasHeltal("Vilket nummer vill du ändra? ", 1);
+                        while (!bibliotek.giltigtNummer(nummer)) {
+                            System.out.println("Det finns inget objekt med nummer " + nummer + ".");
+                            nummer = lasHeltal("Vilket nummer vill du ändra? ", 1);
+                        }
 
                         System.out.println("1. Ändra titel");
                         System.out.println("2. Ändra antal exemplar");
@@ -57,9 +68,16 @@ public class Main {
 
                     @Override
                     public void taBort() {
+                        if (!bibliotek.giltigtNummer(1)) {
+                            System.out.println("Biblioteket är tomt.");
+                            return;
+                        }
+
                         bibliotek.visaMedNummer();
                         int nummer = lasHeltal("Vilket nummer vill du ta bort? ", 1);
-                        bibliotek.taBort(nummer);
+                        while (!bibliotek.taBort(nummer)) {
+                            nummer = lasHeltal("Vilket nummer vill du ta bort? ", 1);
+                        }
                     }
                 };
 
