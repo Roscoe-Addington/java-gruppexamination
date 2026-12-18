@@ -89,7 +89,7 @@ public class Bibliotek {
     }
 
     //Kontrollerar att numret finns (krav 9)
-    private boolean giltigtNummer(int nummer) {
+    public boolean giltigtNummer(int nummer) {
         return nummer >= 1 && nummer <= lista.size();
     }
 
